@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>양념킥 | Contact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="contact">
+  <header id="site-header"></header>
+
+  <main>
+    <div class="page-head">
+      <div class="wrap">
+        <h1><span>CONTACT</span>문의하기</h1>
+        <p class="lead">샘플, 납품, 레시피·원가, 클래스, 시식회 —<br>무엇이든 편하게 물어보세요.</p>
+      </div>
+    </div>
+
+    <section>
+      <div class="wrap split" style="align-items:start">
+        <div class="reveal">
+          <span class="eyebrow">Get in touch</span>
+          <h2 class="h-serif" style="font-size:32px">사장님 가게에 맞는<br>메뉴부터 이야기해요.</h2>
+          <table class="info-table" style="margin-top:34px">
+            <tr><th>전화</th><td>000-0000-0000</td></tr>
+            <tr><th>이메일</th><td>hello@yangnyeomkick.com</td></tr>
+            <tr><th>상담 시간</th><td>평일 10:00 – 18:00</td></tr>
+            <tr><th>시식회</th><td>매주 금요일 (사전 신청)</td></tr>
+            <tr><th>온라인 구매</th><td>네이버 스마트스토어</td></tr>
+          </table>
+        </div>
+
+        <form class="form reveal" id="contactForm">
+          <div>
+            <label>문의 유형</label>
+            <div class="chips">
+              <label><input type="radio" name="type" value="sample" checked><span>샘플 신청</span></label>
+              <label><input type="radio" name="type" value="wholesale"><span>납품 · 대량 구매</span></label>
+              <label><input type="radio" name="type" value="class"><span>요리 클래스</span></label>
+              <label><input type="radio" name="type" value="tasting"><span>금요일 시식회</span></label>
+              <label><input type="radio" name="type" value="etc"><span>기타</span></label>
+            </div>
+          </div>
+          <div class="row">
+            <div><label for="name">성함</label><input id="name" name="name" required></div>
+            <div><label for="phone">연락처</label><input id="phone" name="phone" type="tel" required></div>
+          </div>
+          <div class="row">
+            <div><label for="store">상호명</label><input id="store" name="store" placeholder="예비창업이면 '창업 준비'"></div>
+            <div>
+              <label for="stage">매장 상태</label>
+              <select id="stage" name="stage">
+                <option>운영 중</option>
+                <option>창업 준비 중</option>
+              </select>
+            </div>
+          </div>
+          <div><label for="msg">문의 내용</label><textarea id="msg" name="msg" placeholder="현재 판매 중인 메뉴, 하루 판매량, 궁금한 점을 적어주세요."></textarea></div>
+          <button class="btn red" type="submit" style="justify-self:start">문의 보내기 →</button>
+          <div class="form-msg" id="formMsg" role="status"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
