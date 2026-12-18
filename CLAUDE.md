@@ -16,6 +16,7 @@
 - 메뉴는 왼쪽 고정 세로 사이드바(폭 `--side`, 240px). 980px 이하에서는 상단 바 + 햄버거 메뉴.
 - 헤더와 푸터는 `js/main.js`의 `NAV` 배열에서 렌더링한다. 메뉴를 바꿀 때는 그 배열만 수정한다. 각 페이지 `<body data-page="...">`로 현재 메뉴를 표시한다.
 - 색상과 폰트는 `css/style.css`의 `:root` 변수: --paper, --ink, --red(브랜드), --mustard. 폰트는 Black Han Sans(디스플레이), Noto Serif KR(헤드라인), Noto Sans KR(본문).
+- **캐시 방지**: 모든 HTML은 `css/style.css?v=날짜-번호`, `js/main.js?v=날짜-번호`로 불러온다. CSS나 JS를 고치면 모든 HTML의 v 값을 함께 올린다 (예: `sed -i 's/?v=[0-9-]*/?v=20261219-1/g' *.html`). 안 올리면 GitHub Pages 방문자 브라우저에 예전 디자인이 최대 10분 남는다.
 - 새 페이지는 기존 페이지의 `<head>`, `#site-header`, `#site-footer`, `js/main.js` 구조를 그대로 따른다.
 
 ## 메뉴 (고정)
