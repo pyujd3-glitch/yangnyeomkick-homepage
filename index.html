@@ -8,27 +8,74 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261218-6">
+  <link rel="stylesheet" href="css/style.css?v=20261218-7">
 </head>
 <body data-page="home">
   <header id="site-header"></header>
 
   <main>
-    <!-- HOME PAGE 1 : 스케치 웍·불꽃 → 스케치 손이 다가와 잡음 → 잡는 순간 사진으로 (js/home.js) -->
-    <section class="home-p1" id="homeP1" aria-label="불 위의 웍을 손이 잡는 순간 스케치가 사진으로 바뀌는 장면">
+    <!-- HOME PAGE 1 : 스케치(웍·불꽃·손) → 소스를 부음 → 소스가 닿은 곳부터 번지듯 사진으로. 자동 재생 (js/home.js) -->
+    <section class="home-p1" id="homeP1">
       <div class="pin">
-        <div class="stage">
-          <img class="layer wok" src="assets/home/page1-wok.webp" alt="" width="1536" height="1024">
-          <img class="layer hand" id="p1Hand" src="assets/home/page1-hand.webp" alt="" width="1376" height="1024">
-          <img class="layer photo" id="p1Photo" src="assets/home/page1-photo.webp" alt="센 불 위의 웍 손잡이를 잡은 손" width="1536" height="1024">
-          <span class="grab-flash" id="p1Flash"></span>
-        </div>
-        <div class="scroll-hint" id="p1Hint">SCROLL<i></i></div>
+        <svg class="stage" id="p1Stage" viewBox="0 0 1536 1024" role="img" aria-label="웍에 양념킥 소스를 붓자 소스가 닿은 곳부터 스케치가 사진으로 번지는 장면">
+          <defs>
+            <!-- 번짐: 원을 물감처럼 일그러뜨림 -->
+            <filter id="p1Bleed" filterUnits="userSpaceOnUse" x="-300" y="-300" width="2136" height="1624">
+              <feTurbulence id="p1Turb" type="fractalNoise" baseFrequency="0.006" numOctaves="2" seed="8" result="n"/>
+              <feGaussianBlur in="n" stdDeviation="3" result="ns"/>
+              <feDisplacementMap in="SourceGraphic" in2="ns" scale="150" xChannelSelector="R" yChannelSelector="G" result="d"/>
+              <feGaussianBlur in="d" stdDeviation="16"/>
+            </filter>
+            <mask id="p1Mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024">
+              <g filter="url(#p1Bleed)">
+                <circle id="p1Spread" cx="588" cy="560" r="0" fill="#fff"/>
+                <circle id="p1Spread2" cx="588" cy="560" r="0" fill="#fff"/>
+              </g>
+            </mask>
+            <!-- 사진보다 조금 앞서 번지는 소스 빛깔 -->
+            <mask id="p1MaskAhead" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024">
+              <g filter="url(#p1Bleed)">
+                <circle id="p1Ahead" cx="588" cy="560" r="0" fill="#fff"/>
+              </g>
+            </mask>
+            <clipPath id="p1Round"><rect width="1536" height="1024" rx="10"/></clipPath>
+          </defs>
+
+          <!-- ① 스케치 (손 포함) -->
+          <image href="assets/home/page1-sketch.webp" width="1536" height="1024"/>
+
+          <!-- ② 소스병 (스케치 선) : 입구가 (650,250), 몸통은 오른쪽 위 -->
+          <g id="p1Bottle" class="p1-sk" opacity="0">
+            <g transform="translate(650 250) rotate(-140)">
+              <path d="M-13 0 H13 V38 C13 46 52 56 54 84 V250 Q54 272 32 272 H-32 Q-54 272 -54 250 V84 C-52 56 -13 46 -13 38 Z" fill="#f5efe3"/>
+              <path d="M-16 -2 H16" stroke-width="3"/>
+              <rect x="-44" y="126" width="88" height="96" rx="4" fill="#f5efe3"/>
+              <path d="M-44 140 H44 M-44 208 H44" stroke-width="1.2"/>
+              <text x="0" y="182" text-anchor="middle" transform="rotate(180 0 176)" class="p1-label">양념킥</text>
+              <path d="M30 96 C36 140 36 200 32 246 M22 100 C27 150 27 190 24 240" stroke-width="1.1" opacity=".6"/>
+            </g>
+          </g>
+
+          <!-- ③ 떨어지는 소스 -->
+          <path id="p1StreamLine" class="p1-stream-line" d="M650 254 C646 330 610 430 590 562"/>
+          <path id="p1Stream" class="p1-stream" d="M650 254 C646 330 610 430 590 562"/>
+          <g id="p1Splash" class="p1-splash" opacity="0">
+            <ellipse cx="590" cy="562" rx="10" ry="4"/>
+            <circle cx="560" cy="540" r="5"/><circle cx="622" cy="536" r="6"/><circle cx="545" cy="556" r="3.5"/><circle cx="636" cy="552" r="4"/><circle cx="604" cy="520" r="3"/>
+          </g>
+
+          <!-- ④ 사진 : 소스가 닿은 점에서 번지듯 나타남 -->
+          <g clip-path="url(#p1Round)">
+            <rect width="1536" height="1024" fill="#a3332a" opacity=".28" mask="url(#p1MaskAhead)"/>
+            <image id="p1Photo" href="assets/home/page1-photo.webp" width="1536" height="1024" preserveAspectRatio="xMidYMid slice" mask="url(#p1Mask)"/>
+          </g>
+        </svg>
+        <button class="p1-replay" id="p1Replay" type="button" aria-label="다시 재생">↻ 다시 보기</button>
       </div>
     </section>
   </main>
 
-  <script src="js/main.js?v=20261218-6"></script>
-  <script src="js/home.js?v=20261218-6"></script>
+  <script src="js/main.js?v=20261218-7"></script>
+  <script src="js/home.js?v=20261218-7"></script>
 </body>
 </html>

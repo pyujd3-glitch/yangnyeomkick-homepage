@@ -136,50 +136,35 @@ section { padding: 120px 0; }
 .marquee span::after { content: "✺"; margin-left: 56px; color: var(--mustard); }
 @keyframes flow { to { transform: translateX(-50%); } }
 
-/* ---------- HOME PAGE 1 : 스케치 → 사진 스크롤 연출 ---------- */
-/* 세 이미지 모두 1536x1024 좌표 기준. 손 레이어는 x=1060부터 1376px 폭(팔 연장 포함). */
-.home-p1 { position: relative; height: 320vh; padding: 0; }
+/* ---------- HOME PAGE 1 : 소스를 부으면 번지듯 사진으로 (자동 재생) ---------- */
+.home-p1 { position: relative; padding: 0; }
 .home-p1 .pin {
-  position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+  position: relative; height: 100vh; height: 100svh; overflow: hidden;
   display: grid; place-items: center;
 }
-.home-p1 .stage {
-  position: relative; aspect-ratio: 3 / 2;
-  width: min(90%, calc((100svh - 120px) * 1.5));
-}
-.home-p1 .layer { position: absolute; top: 0; height: 100%; display: block; }
-.home-p1 .wok, .home-p1 .photo { left: 0; width: 100%; }
-.home-p1 .hand { left: 69.01%; width: 89.58%; max-width: none; transform-origin: 20% 40%; will-change: transform; }
-.home-p1 .photo { object-fit: cover; border-radius: 4px; clip-path: circle(0% at 82.5% 36.5%); will-change: clip-path; }
+.home-p1 .stage { display: block; width: min(90%, calc((100svh - 100px) * 1.5)); height: auto; overflow: visible; }
+.p1-sk { stroke: #7a262c; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+.p1-label { font-family: var(--display); font-size: 26px; fill: #7a262c; stroke: none; }
+.p1-stream-line { fill: none; stroke: #7a262c; stroke-width: 15; stroke-linecap: round; }
+.p1-stream { fill: none; stroke: var(--red); stroke-width: 11; stroke-linecap: round; }
+.p1-splash { fill: var(--red); stroke: #7a262c; stroke-width: 1.5; }
 
-.grab-flash {
-  position: absolute; left: 82.5%; top: 36.5%; width: 16px; height: 16px; margin: -8px 0 0 -8px;
-  border: 2px solid var(--red); border-radius: 50%; opacity: 0; pointer-events: none;
+.p1-replay {
+  position: absolute; right: 28px; bottom: 24px;
+  font-family: var(--serif); font-size: 13px; color: var(--ink-soft);
+  background: none; border: 1px solid currentColor; border-radius: 999px; padding: 6px 14px; cursor: pointer;
+  opacity: 0; pointer-events: none; transition: opacity .6s, color .2s;
 }
-.grab-flash.go { animation: flash .7s ease-out; }
-@keyframes flash { 0% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(12); } }
-
-.scroll-hint {
-  position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%);
-  font-family: var(--serif); font-size: 11px; letter-spacing: .35em; color: var(--ink-soft);
-  display: flex; flex-direction: column; align-items: center; gap: 8px;
-}
-.scroll-hint i { width: 1.5px; height: 32px; background: var(--ink-soft); animation: hint 1.6s ease-in-out infinite; transform-origin: top; }
-@keyframes hint { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(0); transform-origin: bottom; } }
+.p1-replay.show { opacity: 1; pointer-events: auto; }
+.p1-replay:hover { color: var(--red); }
 
 @media (max-width: 980px) {
-  .home-p1 { height: 280vh; }
-  .home-p1 .pin { top: 84px; height: calc(100vh - 84px); height: calc(100svh - 84px); }
+  .home-p1 .pin { height: calc(100vh - 84px); height: calc(100svh - 84px); }
   .home-p1 .stage { width: min(94%, calc((100svh - 160px) * 1.5)); }
-  .scroll-hint { bottom: 16px; }
+  .p1-replay { right: 16px; bottom: 16px; }
 }
 @media (max-width: 600px) {
-  /* 세로 화면에서는 그림을 키우고 양 끝만 살짝 잘라냄 */
   .home-p1 .stage { width: 124%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .home-p1 { height: auto; }
-  .home-p1 .pin { position: relative; }
 }
 
 /* ---------- 카드 그리드 ---------- */
