@@ -19,6 +19,15 @@
 - **캐시 방지**: 모든 HTML은 `css/style.css?v=날짜-번호`, `js/main.js?v=날짜-번호`로 불러온다. CSS나 JS를 고치면 모든 HTML의 v 값을 함께 올린다 (예: `sed -i 's/?v=[0-9-]*/?v=20261219-1/g' *.html`). 안 올리면 GitHub Pages 방문자 브라우저에 예전 디자인이 최대 10분 남는다.
 - 새 페이지는 기존 페이지의 `<head>`, `#site-header`, `#site-footer`, `js/main.js` 구조를 그대로 따른다.
 
+## HOME 페이지 구성
+- **HOME 1 Page** (`index.html`의 `#homeHero`, 연출은 `js/home.js`): 스크롤하는 동안 화면이 고정되고 장면이 진행된다. 참고: Wix 블로그 "best website designs" 15번 Ivy Chen(일러스트가 사진으로 바뀌는 연출).
+  1. 웍과 불꽃이 일러스트로 있다 (불꽃은 CSS로 일렁임)
+  2. 손 일러스트가 오른쪽에서 다가온다
+  3. 손이 손잡이를 잡는 순간, 잡은 지점에서 원형으로 웍·불꽃 사진이 퍼진다. 손은 일러스트로 남는다.
+- 일러스트, 손, 사진 모두 같은 800x600 좌표계다. 손잡이 쥐는 점은 (660, 288) → 화면 비율 82.5%, 48%.
+- `assets/wok-photo.jpg`는 **임시 이미지**(`tools/wok-photo-placeholder.svg`를 렌더링한 것). 실제 사진은 4:3, 웍 손잡이가 오른쪽을 향하고 손잡이 위치가 위 좌표 근처여야 손 일러스트와 맞는다.
+- 단계 타이밍은 `js/home.js` 위쪽 주석의 숫자로 조절한다.
+
 ## 메뉴 (고정)
 HOME / 양념킥 | About / 메 뉴 | Menu / 소 스 | Sauce / 요리 클래스 | Class / 문의하기 | Contact
 

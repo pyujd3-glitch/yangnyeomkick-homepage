@@ -33,3 +33,4 @@ python3 -m http.server 8000
 - 제품 용량·가격 (`sauce.html`)
 - 문의 폼 실제 전송 연결 (`js/main.js`의 `contactForm()` TODO)
 - 실제 제품·음식 사진 (지금은 SVG 일러스트)
+- HOME 첫 화면 웍 사진: `assets/wok-photo.jpg`를 실제 사진으로 교체 (지금은 임시 이미지, 조건은 CLAUDE.md 참고)

@@ -8,33 +8,112 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261218-3">
+  <link rel="stylesheet" href="css/style.css?v=20261218-4">
 </head>
 <body data-page="home">
   <header id="site-header"></header>
 
   <main>
-    <!-- HERO -->
-    <section class="hero">
-      <div class="wrap">
-        <div class="reveal">
+    <!-- HOME 1 Page : 일러스트 웍 → 손이 다가와 잡음 → 사진으로 변신 (스크롤 연출, js/home.js) -->
+    <section class="home-hero" id="homeHero">
+      <div class="pin">
+        <div class="hero-copy">
           <span class="eyebrow">Sauce · Recipe · Class</span>
           <h1 class="h-display">다시 찾는<br><em>맛집 메뉴</em>를<br>내 가게에서도.</h1>
-          <p class="lead">양념킥은 음식점을 위한 메뉴별 소스와 표준 레시피, 원가 안내, 조리교육을 함께 드립니다. 누가 볶아도 한결같은 맛이 나도록.</p>
-          <a href="sauce.html" class="btn red">첫 소스 만나보기 →</a>
-          <a href="contact.html" class="btn" style="margin-left:8px">샘플 문의</a>
+          <p class="lead">메뉴별 소스와 표준 레시피, 원가 안내, 조리교육까지. 누가 볶아도 한결같은 맛이 나도록.</p>
+          <div class="hero-btns">
+            <a href="sauce.html" class="btn red">첫 소스 만나보기 →</a>
+            <a href="contact.html" class="btn">샘플 문의</a>
+          </div>
         </div>
-        <div class="hero-badge reveal">
-          <svg class="stamp" viewBox="0 0 400 400" aria-hidden="true">
-            <defs><path id="circ" d="M200,200 m-170,0 a170,170 0 1,1 340,0 a170,170 0 1,1 -340,0"/></defs>
-            <circle cx="200" cy="200" r="196" fill="none" stroke="#2a211c" stroke-width="3"/>
-            <circle cx="200" cy="200" r="150" fill="none" stroke="#2a211c" stroke-width="1.5" stroke-dasharray="4 6"/>
-            <text font-family="Noto Serif KR, serif" font-weight="900" font-size="25" letter-spacing="7" fill="#2a211c">
-              <textPath href="#circ">YANGNYEOMKICK ✺ 업소용 소스 전문 ✺ MENU · SAUCE · CLASS ✺</textPath>
-            </text>
+
+        <div class="stage" aria-label="불 위의 웍을 손이 잡는 순간 일러스트가 사진으로 바뀌는 장면" role="img">
+          <!-- ① 일러스트 : 웍 + 불꽃 -->
+          <svg class="layer ill" id="illWok" viewBox="0 0 800 600" aria-hidden="true">
+            <g stroke="#2a211c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+              <!-- 화구 -->
+              <path d="M190 500 H470" stroke-width="8"/>
+              <path d="M230 500 v26 M430 500 v26" stroke-width="6"/>
+              <ellipse cx="330" cy="490" rx="92" ry="10" fill="#2a211c"/>
+              <!-- 불꽃 (뒤) -->
+              <g class="flames">
+                <path class="fl f1" d="M215 492 C170 460 145 400 158 320 C182 365 198 388 205 352 C226 400 242 440 252 492 Z" fill="#a3332a"/>
+                <path class="fl f2" d="M445 492 C490 460 515 400 502 320 C478 365 462 388 455 352 C434 400 418 440 408 492 Z" fill="#a3332a"/>
+                <path class="fl f3" d="M226 492 C200 462 188 420 197 380 C214 414 224 428 232 405 C246 440 252 466 258 492 Z" fill="#d9a441"/>
+                <path class="fl f4" d="M434 492 C460 462 472 420 463 380 C446 414 436 428 428 405 C414 440 408 466 402 492 Z" fill="#d9a441"/>
+                <path class="fl f5" d="M262 492 C250 455 268 430 262 400 L398 400 C392 430 410 455 398 492 Z" fill="#a3332a"/>
+                <path class="fl f6" d="M285 492 C278 462 296 446 290 420 C308 444 320 444 320 418 C334 448 348 452 350 424 C364 452 370 468 375 492 Z" fill="#d9a441"/>
+              </g>
+              <!-- 웍 -->
+              <path d="M150 300 C160 380 230 414 330 414 C430 414 500 380 510 300 Z" fill="#2a211c"/>
+              <path d="M190 336 C214 372 262 392 312 398" stroke="#f5efe3" stroke-width="4" fill="none" opacity=".55"/>
+              <path d="M505 296 L562 289 L562 303 L508 309 Z" fill="#2a211c"/>
+              <path d="M558 286 L720 276 Q730 284 720 292 L560 304 Z" fill="#b97a3e"/>
+              <ellipse cx="330" cy="300" rx="181" ry="27" fill="#f5efe3"/>
+              <ellipse cx="330" cy="302" rx="166" ry="20" fill="#7c241d"/>
+              <!-- 제육 -->
+              <path d="M200 300 c10-16 40-20 56-8 c8 8-6 18-22 18 c-18 0-40-2-34-10z" fill="#a3332a"/>
+              <path d="M250 296 c14-20 50-22 64-6 c6 10-12 18-30 16 c-20-2-40 0-34-10z" fill="#a3332a"/>
+              <path d="M312 294 c12-18 46-20 60-6 c8 10-10 18-28 16 c-20 0-38-2-32-10z" fill="#a3332a"/>
+              <path d="M370 298 c10-16 42-18 54-6 c6 10-10 16-26 14 c-18 0-34 0-28-8z" fill="#a3332a"/>
+              <path d="M280 306 q20-10 44-2 M356 308 q18-8 38 0" stroke="#f5efe3" stroke-width="5" fill="none"/>
+              <path d="M232 304 l18-4 M440 296 l16-5" stroke="#5e8f2c" stroke-width="5"/>
+              <!-- 튀는 재료 -->
+              <g class="toss">
+                <path d="M262 222 c8-10 26-10 32-2 c4 6-6 12-16 10 c-12-2-20-2-16-8z" fill="#a3332a" transform="rotate(-18 280 222)"/>
+                <path d="M346 196 c8-10 28-10 34-2 c4 8-8 12-18 10 c-12-2-22-2-16-8z" fill="#a3332a" transform="rotate(14 362 196)"/>
+                <path d="M404 238 c6-8 20-8 26-2 c4 6-6 10-14 8 c-10 0-16-2-12-6z" fill="#a3332a"/>
+                <path d="M308 244 q10-6 22 0" stroke-width="4" fill="none"/>
+                <path d="M388 172 l12-4 M236 250 l12-6" stroke="#5e8f2c" stroke-width="4"/>
+              </g>
+              <!-- 웍 위 불길 -->
+              <g class="flames">
+                <path class="fl f7" d="M168 302 C146 262 172 240 160 196 C194 232 206 258 200 222 C228 262 228 284 218 302 Z" fill="#a3332a"/>
+                <path class="fl f8" d="M190 302 C178 270 198 254 192 226 C212 250 220 272 216 302 Z" fill="#d9a441"/>
+              </g>
+              <!-- 열기 표시 -->
+              <path class="heat" d="M300 150 q-12-16 0-32 q12-16 0-32 M350 140 q-12-16 0-32 q12-16 0-32" fill="none" stroke="#a3332a" stroke-width="4"/>
+            </g>
           </svg>
-          <div class="center"><div><b>양념킥</b><small>SINCE 2026</small></div></div>
+
+          <!-- ③ 사진 : 손이 잡는 순간 원형으로 퍼지며 나타남 -->
+          <div class="layer photo" id="photoWok">
+            <!-- 실제 사진으로 바꿀 때: 같은 이름(assets/wok-photo.jpg)으로 덮어쓰기. 4:3, 손잡이는 오른쪽 -->
+            <img src="assets/wok-photo.jpg" alt="센 불 위에서 제육볶음을 볶는 웍">
+          </div>
+
+          <!-- ② 손 일러스트 (사진 위에 남음) -->
+          <svg class="layer hand" id="hand" viewBox="0 0 800 600" aria-hidden="true">
+            <g id="handMove" stroke="#2a211c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+              <!-- 소매 -->
+              <path d="M704 256 L1500 230 L1500 350 L704 328 Z" fill="#fbf7ef"/>
+              <path d="M704 256 L728 255 L728 329 L704 328 Z" fill="#a3332a"/>
+              <path d="M760 300 l120 -4 M800 316 l200 -6" stroke-width="2.5" opacity=".5"/>
+              <!-- 편 손 (다가올 때) -->
+              <g id="handOpen">
+                <path d="M660 262 C650 244 632 230 614 230 C603 231 603 242 612 247 C626 253 638 262 646 272 Z" fill="#f1cfae"/>
+                <path d="M646 264 C620 258 596 258 584 264 C576 270 584 278 596 276 C612 274 628 276 646 278 Z" fill="#f1cfae"/>
+                <path d="M646 279 C618 276 590 278 578 284 C570 290 578 298 590 296 C608 293 628 294 646 294 Z" fill="#f1cfae"/>
+                <path d="M646 295 C620 294 596 298 586 304 C578 310 586 317 598 314 C614 311 630 311 646 310 Z" fill="#f1cfae"/>
+                <path d="M646 310 C628 312 610 318 604 324 C598 330 606 336 616 332 C628 328 638 326 648 322 Z" fill="#f1cfae"/>
+                <path d="M706 262 C690 254 664 254 642 262 L642 318 C664 326 690 326 706 320 Z" fill="#f1cfae"/>
+                <path d="M660 280 q10 8 22 6" fill="none" stroke-width="2.5"/>
+              </g>
+              <!-- 쥔 손 (잡은 뒤) -->
+              <g id="handGrip" opacity="0">
+                <path d="M706 266 C684 252 640 250 616 266 C604 276 606 300 614 314 C628 332 676 336 706 322 Z" fill="#f1cfae"/>
+                <path d="M628 300 C626 312 632 322 642 326 M648 302 C646 316 652 326 662 329 M668 302 C666 316 672 326 684 327" fill="none" stroke-width="3"/>
+                <path d="M618 298 C640 296 668 296 700 300" fill="none" stroke-width="3"/>
+                <path d="M652 268 C628 262 604 266 596 278 C590 288 600 293 612 289 C626 285 642 283 656 283 Z" fill="#f1cfae"/>
+                <path d="M599 279 c4-4 10-4 12 0" fill="none" stroke-width="2.5"/>
+              </g>
+            </g>
+          </svg>
+
+          <span class="grab-flash" id="grabFlash"></span>
         </div>
+
+        <div class="scroll-hint" id="scrollHint">SCROLL<i></i></div>
       </div>
     </section>
 
@@ -135,6 +214,7 @@
   </main>
 
   <footer id="site-footer"></footer>
-  <script src="js/main.js?v=20261218-3"></script>
+  <script src="js/main.js?v=20261218-4"></script>
+  <script src="js/home.js?v=20261218-4"></script>
 </body>
 </html>
