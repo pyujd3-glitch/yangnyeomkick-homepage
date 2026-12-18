@@ -2,6 +2,11 @@
    양념킥 YANGNYEOMKICK — 공통 스타일
    레트로 · 크림 페이퍼 · 세리프 헤드라인 · 스탬프 엠블럼
    ========================================================= */
+/* Pretendard (SIL OFL 1.1, assets/fonts/Pretendard-LICENSE.txt) — 모던 고딕, 제목용 */
+@font-face {
+  font-family: "Pretendard"; font-weight: 800; font-style: normal; font-display: swap;
+  src: url("../assets/fonts/Pretendard-ExtraBold.subset.woff2") format("woff2");
+}
 :root {
   --paper: #f5efe3;       /* 크림 종이 배경 */
   --paper-deep: #ebe2d0;  /* 섹션 구분용 진한 크림 */
@@ -14,6 +19,7 @@
   --serif: "Noto Serif KR", "Gowun Batang", serif;
   --sans: "Noto Sans KR", -apple-system, "Apple SD Gothic Neo", sans-serif;
   --display: "Black Han Sans", "Noto Serif KR", serif;
+  --modern: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   --max: 1180px;
 }
 
@@ -154,8 +160,8 @@ section { padding: 120px 0; }
 .p1-title {
   position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
   margin: 0; padding: 0 6vw; text-align: center; pointer-events: none;
-  font-family: var(--serif); font-weight: 900; color: #fff; letter-spacing: .02em; line-height: 1.2;
-  font-size: clamp(38px, 6vw, 92px);
+  font-family: var(--modern); font-weight: 800; color: #fff; letter-spacing: -.045em; line-height: 1.1;
+  font-size: clamp(56px, 9vw, 148px);
   text-shadow: 0 2px 24px rgba(0, 0, 0, .55), 0 1px 3px rgba(0, 0, 0, .4);
 }
 .p1-title span { display: inline-block; opacity: 0; transform: translateY(.35em); filter: blur(6px);
@@ -179,7 +185,7 @@ section { padding: 120px 0; }
   .home-p1 .pin { height: calc(100vh - 84px); height: calc(100svh - 84px); }
   .home-p1 .stage-size { width: min(94%, calc((100svh - 160px) * 1.5)); }
   .p1-replay { right: 16px; bottom: 16px; }
-  .p1-title { font-size: clamp(34px, 10vw, 64px); }
+  .p1-title { font-size: clamp(52px, 17vw, 110px); }
 }
 @media (max-width: 600px) {
   .home-p1 .stage-size { width: 124%; }
