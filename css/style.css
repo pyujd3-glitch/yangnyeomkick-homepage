@@ -186,6 +186,7 @@ section { padding: 120px 0; }
   border-top: 2px dashed var(--line); z-index: 0;
 }
 .process li:last-child::after { display: none; }
+.process.three { grid-template-columns: repeat(3, 1fr); }
 .process b { font-family: var(--serif); font-size: 18px; display: block; margin-bottom: 6px; }
 .process p { font-size: 14px; color: var(--ink-soft); }
 
@@ -293,12 +294,20 @@ section { padding: 120px 0; }
   .grid-3, .coming { grid-template-columns: 1fr; }
   .grid-3 > * { border-right: 0; border-bottom: 2px solid var(--line); }
   .grid-3 > *:last-child { border-bottom: 0; }
-  .process { grid-template-columns: 1fr; gap: 30px; }
+  .process, .process.three { grid-template-columns: 1fr; gap: 30px; }
   .process li::after { display: none; }
   section { padding: 80px 0; }
 }
 @media (max-width: 600px) {
   .form .row { grid-template-columns: 1fr; }
+  .split > *, .grid-3 > *, .hero .wrap > * { min-width: 0; }
+  .info-table th { white-space: nowrap; width: 1%; padding-right: 22px; }
+  .info-table td { overflow-wrap: anywhere; }
+  .info-table th, .info-table td { padding-top: 18px; padding-bottom: 18px; }
+  .menu-item { grid-template-columns: 1fr; gap: 10px; }
+  .menu-item .label { order: -1; justify-self: start; }
+  .menu-item h3 small { display: block; margin: 4px 0 0; }
+  .page-head { padding: 70px 0 50px; }
   .menu-board, .product .body { padding: 30px 22px; }
   .info-table th { width: 110px; }
   .section-title h2 { font-size: 30px; }
