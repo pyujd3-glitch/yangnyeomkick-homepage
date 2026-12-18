@@ -34,6 +34,7 @@ function renderHeader() {
         <span class="logo-text"><strong>양념킥</strong><small>YANGNYEOMKICK</small></span>
       </a>
       <nav class="gnb" id="gnb" aria-label="주 메뉴"><ul>${items}</ul></nav>
+      <p class="side-foot"><b>매주 금요일</b> 시식회<br>업소용 소스 · 레시피 · 클래스</p>
       <button class="menu-toggle" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false"><i></i><i></i><i></i></button>
     </div>`;
   const btn = document.getElementById("menuToggle");

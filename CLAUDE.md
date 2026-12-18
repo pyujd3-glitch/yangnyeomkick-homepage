@@ -7,6 +7,7 @@
 
 ## 기술
 - 빌드 없는 정적 사이트 (HTML + `css/style.css` + `js/main.js`).
+- 메뉴는 왼쪽 고정 세로 사이드바(폭 `--side`, 240px). 980px 이하에서는 상단 바 + 햄버거 메뉴.
 - 헤더와 푸터는 `js/main.js`의 `NAV` 배열에서 렌더링한다. 메뉴를 바꿀 때는 그 배열만 수정한다. 각 페이지 `<body data-page="...">`로 현재 메뉴를 표시한다.
 - 색상과 폰트는 `css/style.css`의 `:root` 변수: --paper, --ink, --red(브랜드), --mustard. 폰트는 Black Han Sans(디스플레이), Noto Serif KR(헤드라인), Noto Sans KR(본문).
 - 새 페이지는 기존 페이지의 `<head>`, `#site-header`, `#site-footer`, `js/main.js` 구조를 그대로 따른다.
