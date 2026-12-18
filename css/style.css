@@ -45,7 +45,6 @@ a { color: inherit; text-decoration: none; }
   position: fixed; top: 0; left: 0; bottom: 0; z-index: 50;
   width: var(--side);
   background: var(--paper);
-  border-right: 2px solid var(--line);
 }
 .site-header .wrap {
   height: 100%; padding: 48px 34px 36px; max-width: none;
@@ -151,6 +150,19 @@ section { padding: 120px 0; }
 .p1-stream { fill: none; stroke: var(--red); stroke-width: 11; stroke-linecap: round; }
 .p1-splash { fill: var(--red); stroke: #7a262c; stroke-width: 1.5; }
 
+/* 사진이 완성된 뒤 떠오르는 문장 */
+.p1-title {
+  position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
+  margin: 0; padding: 0 6vw; text-align: center; pointer-events: none;
+  font-family: var(--serif); font-weight: 900; color: #fff; letter-spacing: .02em; line-height: 1.2;
+  font-size: clamp(38px, 6vw, 92px);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, .55), 0 1px 3px rgba(0, 0, 0, .4);
+}
+.p1-title span { display: inline-block; opacity: 0; transform: translateY(.35em); filter: blur(6px);
+  transition: opacity .7s ease, transform .9s cubic-bezier(.2,.8,.2,1), filter .7s ease; }
+.p1-title.show span { opacity: 1; transform: none; filter: blur(0); }
+.p1-title.instant span { transition: none; }
+
 .p1-replay {
   position: absolute; right: 28px; bottom: 24px;
   font-family: var(--serif); font-size: 13px; color: #fff;
@@ -167,6 +179,7 @@ section { padding: 120px 0; }
   .home-p1 .pin { height: calc(100vh - 84px); height: calc(100svh - 84px); }
   .home-p1 .stage-size { width: min(94%, calc((100svh - 160px) * 1.5)); }
   .p1-replay { right: 16px; bottom: 16px; }
+  .p1-title { font-size: clamp(34px, 10vw, 64px); }
 }
 @media (max-width: 600px) {
   .home-p1 .stage-size { width: 124%; }
@@ -305,7 +318,7 @@ section { padding: 120px 0; }
 
 /* ---------- 반응형 ---------- */
 @media (max-width: 980px) {
-  .site-header { position: sticky; bottom: auto; width: auto; border-right: 0; border-bottom: 2px solid var(--line); }
+  .site-header { position: sticky; bottom: auto; width: auto; }
   .site-header .wrap { height: 84px; padding: 0 28px; flex-direction: row; align-items: center; justify-content: space-between; }
   .site-header .logo { flex-direction: row; align-items: center; gap: 12px; }
   .site-header .logo svg { width: 52px; height: 52px; }
