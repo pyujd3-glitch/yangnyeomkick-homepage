@@ -14,7 +14,32 @@
         ahead = $("p1Ahead"), turb = $("p1Turb"), replay = $("p1Replay");
 
   const T = { bottleIn: 700, bottleEnd: 1700, pourEnd: 2300, spreadEnd: 5000 };
-  const MAX_R = 1500;               // 사진이 화면 전체를 덮는 반지름
+  const CX = 588, CY = 560;          // 소스가 닿는 점 (스케치 좌표)
+  const FOCUS = { x: 760, y: 470 };  // 사진을 화면에 꽉 채울 때 가운데로 오는 점
+  let MAX_R = 1500;                  // 사진이 화면 전체를 덮는 반지름 (layout에서 다시 계산)
+
+  // 스케치는 .stage-size 자리에 그대로, 사진은 화면(pin) 전체를 덮도록 좌표를 맞춘다
+  const svg = $("p1Stage"), size = $("p1Size"), pin = $("p1Pin"),
+        photo = $("p1Photo"), tint = $("p1Tint"), bleed = $("p1Bleed");
+  function layout() {
+    const P = pin.getBoundingClientRect(), G = size.getBoundingClientRect();
+    if (!G.width) return;
+    const k = G.width / 1536;                              // 화면 px / 스케치 좌표
+    const vx = -(G.left - P.left) / k, vy = -(G.top - P.top) / k, vw = P.width / k, vh = P.height / k;
+    svg.setAttribute("viewBox", `${vx} ${vy} ${vw} ${vh}`);
+    // 사진: 화면을 꽉 채우는 크기(cover), FOCUS가 가운데 오도록 하되 빈틈은 없게
+    const c = Math.max(vw / 1536, vh / 1024), pw = 1536 * c, ph = 1024 * c;
+    const px = Math.min(vx, Math.max(vx + vw - pw, vx + vw / 2 - FOCUS.x * c));
+    const py = Math.min(vy, Math.max(vy + vh - ph, vy + vh / 2 - FOCUS.y * c));
+    [["x", px], ["y", py], ["width", pw], ["height", ph]].forEach(([a, v]) => photo.setAttribute(a, v));
+    document.querySelectorAll("#homeP1 .p1-full").forEach(el => {
+      [["x", vx], ["y", vy], ["width", vw], ["height", vh]].forEach(([a, v]) => el.setAttribute(a, v));
+    });
+    const m = 400;  // 번짐 필터가 가장자리에서 잘리지 않도록 여유
+    [["x", vx - m], ["y", vy - m], ["width", vw + 2 * m], ["height", vh + 2 * m]].forEach(([a, v]) => bleed.setAttribute(a, v));
+    MAX_R = Math.max(...[[vx, vy], [vx + vw, vy], [vx, vy + vh], [vx + vw, vy + vh]]
+      .map(([x, y]) => Math.hypot(x - CX, y - CY))) * 1.12 + 200;
+  }
   const len = stream.getTotalLength();
   [stream, streamLine].forEach(p => { p.style.strokeDasharray = len; });
 
@@ -68,6 +93,8 @@
     raf = requestAnimationFrame(frame);
   }
   replay.addEventListener("click", play);
+  layout();
+  addEventListener("resize", layout);
 
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { render(T.spreadEnd); return; }
 

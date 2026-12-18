@@ -142,7 +142,9 @@ section { padding: 120px 0; }
   position: relative; height: 100vh; height: 100svh; overflow: hidden;
   display: grid; place-items: center;
 }
-.home-p1 .stage { display: block; width: min(90%, calc((100svh - 100px) * 1.5)); height: auto; overflow: visible; }
+/* 스케치 자리 = .stage-size (보이지 않는 기준 상자). 장면 SVG는 pin 전체를 덮는다. */
+.home-p1 .stage-size { width: min(90%, calc((100svh - 100px) * 1.5)); aspect-ratio: 3 / 2; visibility: hidden; }
+.home-p1 .stage { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .p1-sk { stroke: #7a262c; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; fill: none; }
 .p1-label { font-family: var(--display); font-size: 26px; fill: #7a262c; stroke: none; }
 .p1-stream-line { fill: none; stroke: #7a262c; stroke-width: 15; stroke-linecap: round; }
@@ -151,20 +153,23 @@ section { padding: 120px 0; }
 
 .p1-replay {
   position: absolute; right: 28px; bottom: 24px;
-  font-family: var(--serif); font-size: 13px; color: var(--ink-soft);
-  background: none; border: 1px solid currentColor; border-radius: 999px; padding: 6px 14px; cursor: pointer;
-  opacity: 0; pointer-events: none; transition: opacity .6s, color .2s;
+  font-family: var(--serif); font-size: 13px; color: #fff;
+  background: rgba(20, 12, 8, .45); border: 1px solid rgba(255, 255, 255, .7); border-radius: 999px;
+  padding: 7px 16px; cursor: pointer; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  opacity: 0; pointer-events: none; transition: opacity .6s, background .2s;
 }
+.p1-replay { display: inline-flex; align-items: center; gap: 6px; }
+.p1-replay svg { width: 14px; height: 14px; }
 .p1-replay.show { opacity: 1; pointer-events: auto; }
-.p1-replay:hover { color: var(--red); }
+.p1-replay:hover { background: var(--red); border-color: var(--red); }
 
 @media (max-width: 980px) {
   .home-p1 .pin { height: calc(100vh - 84px); height: calc(100svh - 84px); }
-  .home-p1 .stage { width: min(94%, calc((100svh - 160px) * 1.5)); }
+  .home-p1 .stage-size { width: min(94%, calc((100svh - 160px) * 1.5)); }
   .p1-replay { right: 16px; bottom: 16px; }
 }
 @media (max-width: 600px) {
-  .home-p1 .stage { width: 124%; }
+  .home-p1 .stage-size { width: 124%; }
 }
 
 /* ---------- 카드 그리드 ---------- */

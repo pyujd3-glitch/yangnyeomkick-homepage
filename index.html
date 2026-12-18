@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261218-7">
+  <link rel="stylesheet" href="css/style.css?v=20261218-10">
 </head>
 <body data-page="home">
   <header id="site-header"></header>
@@ -16,29 +16,31 @@
   <main>
     <!-- HOME PAGE 1 : 스케치(웍·불꽃·손) → 소스를 부음 → 소스가 닿은 곳부터 번지듯 사진으로. 자동 재생 (js/home.js) -->
     <section class="home-p1" id="homeP1">
-      <div class="pin">
-        <svg class="stage" id="p1Stage" viewBox="0 0 1536 1024" role="img" aria-label="웍에 양념킥 소스를 붓자 소스가 닿은 곳부터 스케치가 사진으로 번지는 장면">
+      <div class="pin" id="p1Pin">
+        <!-- 스케치가 놓일 자리(크기 기준). 보이지 않음 -->
+        <div class="stage-size" id="p1Size" aria-hidden="true"></div>
+        <!-- 장면 SVG는 화면 전체를 덮고, viewBox는 js가 스케치 자리에 맞춰 계산한다 -->
+        <svg class="stage" id="p1Stage" viewBox="0 0 1536 1024" preserveAspectRatio="none" role="img" aria-label="웍에 양념킥 소스를 붓자 소스가 닿은 곳부터 스케치가 사진으로 번지는 장면">
           <defs>
             <!-- 번짐: 원을 물감처럼 일그러뜨림 -->
-            <filter id="p1Bleed" filterUnits="userSpaceOnUse" x="-300" y="-300" width="2136" height="1624">
+            <filter id="p1Bleed" filterUnits="userSpaceOnUse" x="-300" y="-300" width="2136" height="1624"><!-- 범위는 js가 화면에 맞춰 갱신 -->
               <feTurbulence id="p1Turb" type="fractalNoise" baseFrequency="0.006" numOctaves="2" seed="8" result="n"/>
               <feGaussianBlur in="n" stdDeviation="3" result="ns"/>
               <feDisplacementMap in="SourceGraphic" in2="ns" scale="150" xChannelSelector="R" yChannelSelector="G" result="d"/>
               <feGaussianBlur in="d" stdDeviation="16"/>
             </filter>
-            <mask id="p1Mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024">
+            <mask id="p1Mask" class="p1-full" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024">
               <g filter="url(#p1Bleed)">
                 <circle id="p1Spread" cx="588" cy="560" r="0" fill="#fff"/>
                 <circle id="p1Spread2" cx="588" cy="560" r="0" fill="#fff"/>
               </g>
             </mask>
             <!-- 사진보다 조금 앞서 번지는 소스 빛깔 -->
-            <mask id="p1MaskAhead" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024">
+            <mask id="p1MaskAhead" class="p1-full" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024">
               <g filter="url(#p1Bleed)">
                 <circle id="p1Ahead" cx="588" cy="560" r="0" fill="#fff"/>
               </g>
             </mask>
-            <clipPath id="p1Round"><rect width="1536" height="1024" rx="10"/></clipPath>
           </defs>
 
           <!-- ① 스케치 (손 포함) -->
@@ -65,17 +67,16 @@
           </g>
 
           <!-- ④ 사진 : 소스가 닿은 점에서 번지듯 나타남 -->
-          <g clip-path="url(#p1Round)">
-            <rect width="1536" height="1024" fill="#a3332a" opacity=".28" mask="url(#p1MaskAhead)"/>
-            <image id="p1Photo" href="assets/home/page1-photo.webp" width="1536" height="1024" preserveAspectRatio="xMidYMid slice" mask="url(#p1Mask)"/>
-          </g>
+          <!-- 사진과 소스 빛깔은 화면 전체 크기 (js가 위치·크기 계산) -->
+          <rect id="p1Tint" class="p1-full" width="1536" height="1024" fill="#a3332a" opacity=".28" mask="url(#p1MaskAhead)"/>
+          <image id="p1Photo" href="assets/home/page1-photo.webp" width="1536" height="1024" preserveAspectRatio="none" mask="url(#p1Mask)"/>
         </svg>
-        <button class="p1-replay" id="p1Replay" type="button" aria-label="다시 재생">↻ 다시 보기</button>
+        <button class="p1-replay" id="p1Replay" type="button" aria-label="다시 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>다시 보기</button>
       </div>
     </section>
   </main>
 
-  <script src="js/main.js?v=20261218-7"></script>
-  <script src="js/home.js?v=20261218-7"></script>
+  <script src="js/main.js?v=20261218-10"></script>
+  <script src="js/home.js?v=20261218-10"></script>
 </body>
 </html>
