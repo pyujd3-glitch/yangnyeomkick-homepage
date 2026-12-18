@@ -28,7 +28,7 @@
 2. 스케치 선으로 그린 양념킥 소스병이 내려와 기울어지고 빨간 소스가 웍에 떨어진다 (색은 소스만)
 3. 소스가 닿은 점(588, 560)에서 물감 번지듯 사진이 퍼진다. 소스 빛깔(레드)이 한발 앞서 번진다.
 - 장면 전체가 SVG 하나다. 스케치 좌표는 1536x1024. 번짐은 SVG mask + feTurbulence/feDisplacementMap 필터.
-- **사진은 화면(본문 영역) 전체를 꽉 채운다.** SVG가 pin 전체를 덮고, `js/home.js`의 `layout()`이 보이지 않는 기준 상자 `.stage-size` 위치에 맞춰 viewBox를 계산한다(스케치는 그 상자 크기 그대로). 사진은 cover 방식이고 `FOCUS` 점이 화면 가운데에 온다. 세로 화면에서는 사진 양옆이 많이 잘린다.
+- **사진은 화면(본문 영역) 전체를 꽉 채운다.** SVG가 pin 전체를 덮고, `js/home.js`의 `layout()`이 보이지 않는 기준 상자 `.stage-size` 위치에 맞춰 viewBox를 계산한다(스케치는 그 상자 크기 그대로). 사진은 cover 방식이고 화면 가운데에 오는 점은 가로 화면 `FOCUS_WIDE`(웍~손 전체), 세로 화면 `FOCUS_TALL`(웍과 불꽃 중심, 사용자 선택)이다.
 - 시간표는 `js/home.js` 위쪽 주석과 `T` 객체에서 조절한다.
 - 원본: `docs/source-images/page1-sketch.webp`(사용자 제공 스케치), `page1-photo.webp`(사용자 제공 사진), 둘 다 1536x1024.
 - 웹용: `assets/home/page1-sketch.webp`(분홍 배경을 지워 선만 남긴 것), `page1-photo.webp`(압축본).

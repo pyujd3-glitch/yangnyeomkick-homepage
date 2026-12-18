@@ -15,7 +15,9 @@
 
   const T = { bottleIn: 700, bottleEnd: 1700, pourEnd: 2300, spreadEnd: 5000 };
   const CX = 588, CY = 560;          // 소스가 닿는 점 (스케치 좌표)
-  const FOCUS = { x: 760, y: 470 };  // 사진을 화면에 꽉 채울 때 가운데로 오는 점
+  // 사진을 화면에 꽉 채울 때 가운데로 오는 점 (사진 좌표 1536x1024)
+  const FOCUS_WIDE = { x: 760, y: 470 };   // 가로 화면: 웍~손 전체
+  const FOCUS_TALL = { x: 460, y: 540 };   // 세로 화면(휴대폰): 웍과 불꽃 중심
   let MAX_R = 1500;                  // 사진이 화면 전체를 덮는 반지름 (layout에서 다시 계산)
 
   // 스케치는 .stage-size 자리에 그대로, 사진은 화면(pin) 전체를 덮도록 좌표를 맞춘다
@@ -28,6 +30,7 @@
     const vx = -(G.left - P.left) / k, vy = -(G.top - P.top) / k, vw = P.width / k, vh = P.height / k;
     svg.setAttribute("viewBox", `${vx} ${vy} ${vw} ${vh}`);
     // 사진: 화면을 꽉 채우는 크기(cover), FOCUS가 가운데 오도록 하되 빈틈은 없게
+    const FOCUS = vw / vh < 1.2 ? FOCUS_TALL : FOCUS_WIDE;
     const c = Math.max(vw / 1536, vh / 1024), pw = 1536 * c, ph = 1024 * c;
     const px = Math.min(vx, Math.max(vx + vw - pw, vx + vw / 2 - FOCUS.x * c));
     const py = Math.min(vy, Math.max(vy + vh - ph, vy + vh / 2 - FOCUS.y * c));
