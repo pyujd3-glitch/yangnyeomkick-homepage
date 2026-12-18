@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;700;900&display=swap" rel="stylesheet">
   <link rel="preload" href="assets/fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=20261218-13">
+  <link rel="stylesheet" href="css/style.css?v=20261218-14">
 </head>
 <body data-page="home">
   <header id="site-header"></header>
@@ -23,24 +23,9 @@
         <!-- 장면 SVG는 화면 전체를 덮고, viewBox는 js가 스케치 자리에 맞춰 계산한다 -->
         <svg class="stage" id="p1Stage" viewBox="0 0 1536 1024" preserveAspectRatio="none" role="img" aria-label="웍에 양념킥 소스를 붓자 소스가 닿은 곳부터 스케치가 사진으로 번지는 장면">
           <defs>
-            <!-- 번짐: 원을 물감처럼 일그러뜨림 -->
-            <filter id="p1Bleed" filterUnits="userSpaceOnUse" x="-300" y="-300" width="2136" height="1624"><!-- 범위는 js가 화면에 맞춰 갱신 -->
-              <feTurbulence id="p1Turb" type="fractalNoise" baseFrequency="0.006" numOctaves="2" seed="8" result="n"/>
-              <feGaussianBlur in="n" stdDeviation="3" result="ns"/>
-              <feDisplacementMap in="SourceGraphic" in2="ns" scale="150" xChannelSelector="R" yChannelSelector="G" result="d"/>
-              <feGaussianBlur in="d" stdDeviation="16"/>
-            </filter>
+            <!-- 사진이 드러나는 원 (가장자리 또렷) -->
             <mask id="p1Mask" class="p1-full" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024">
-              <g filter="url(#p1Bleed)">
-                <circle id="p1Spread" cx="588" cy="560" r="0" fill="#fff"/>
-                <circle id="p1Spread2" cx="588" cy="560" r="0" fill="#fff"/>
-              </g>
-            </mask>
-            <!-- 사진보다 조금 앞서 번지는 소스 빛깔 -->
-            <mask id="p1MaskAhead" class="p1-full" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024">
-              <g filter="url(#p1Bleed)">
-                <circle id="p1Ahead" cx="588" cy="560" r="0" fill="#fff"/>
-              </g>
+              <circle id="p1Spread" cx="588" cy="560" r="0" fill="#fff"/>
             </mask>
           </defs>
 
@@ -62,15 +47,21 @@
           <!-- ③ 떨어지는 소스 -->
           <path id="p1StreamLine" class="p1-stream-line" d="M650 254 C646 330 610 430 590 562"/>
           <path id="p1Stream" class="p1-stream" d="M650 254 C646 330 610 430 590 562"/>
-          <g id="p1Splash" class="p1-splash" opacity="0">
-            <ellipse cx="590" cy="562" rx="10" ry="4"/>
-            <circle cx="560" cy="540" r="5"/><circle cx="622" cy="536" r="6"/><circle cx="545" cy="556" r="3.5"/><circle cx="636" cy="552" r="4"/><circle cx="604" cy="520" r="3"/>
+          <!-- 소스가 닿을 때 퍼지는 물결 고리 -->
+          <g id="p1Ripple" class="p1-ripple" opacity="0">
+            <ellipse id="p1Rip1" cx="590" cy="562" rx="0" ry="0"/>
+            <ellipse id="p1Rip2" cx="590" cy="562" rx="0" ry="0"/>
           </g>
 
           <!-- ④ 사진 : 소스가 닿은 점에서 번지듯 나타남 -->
           <!-- 사진과 소스 빛깔은 화면 전체 크기 (js가 위치·크기 계산) -->
-          <rect id="p1Tint" class="p1-full" width="1536" height="1024" fill="#a3332a" opacity=".28" mask="url(#p1MaskAhead)"/>
-          <image id="p1Photo" href="assets/home/page1-photo.webp" width="1536" height="1024" preserveAspectRatio="none" mask="url(#p1Mask)"/>
+          <g mask="url(#p1Mask)">
+            <g id="p1Zoom"><!-- 사진이 살짝 확대·흐림 상태에서 제자리로 -->
+              <image id="p1Photo" href="assets/home/page1-photo.webp" width="1536" height="1024" preserveAspectRatio="none"/>
+            </g>
+          </g>
+          <!-- 원 가장자리를 따라 퍼지는 얇은 레드 선 -->
+          <circle id="p1Edge" class="p1-edge" cx="588" cy="560" r="0" opacity="0"/>
         </svg>
         <h1 class="p1-title" id="p1Title" aria-label="맛있음">맛있음</h1>
         <button class="p1-replay" id="p1Replay" type="button" aria-label="다시 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>다시 보기</button>
@@ -78,7 +69,7 @@
     </section>
   </main>
 
-  <script src="js/main.js?v=20261218-13"></script>
-  <script src="js/home.js?v=20261218-13"></script>
+  <script src="js/main.js?v=20261218-14"></script>
+  <script src="js/home.js?v=20261218-14"></script>
 </body>
 </html>
