@@ -8,14 +8,27 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261218-5">
+  <link rel="stylesheet" href="css/style.css?v=20261218-6">
 </head>
 <body data-page="home">
   <header id="site-header"></header>
 
-  <!-- HOME : 도화지 상태. 새 내용은 여기 main 안에 넣는다. -->
-  <main class="blank-canvas"></main>
+  <main>
+    <!-- HOME PAGE 1 : 스케치 웍·불꽃 → 스케치 손이 다가와 잡음 → 잡는 순간 사진으로 (js/home.js) -->
+    <section class="home-p1" id="homeP1" aria-label="불 위의 웍을 손이 잡는 순간 스케치가 사진으로 바뀌는 장면">
+      <div class="pin">
+        <div class="stage">
+          <img class="layer wok" src="assets/home/page1-wok.webp" alt="" width="1536" height="1024">
+          <img class="layer hand" id="p1Hand" src="assets/home/page1-hand.webp" alt="" width="1376" height="1024">
+          <img class="layer photo" id="p1Photo" src="assets/home/page1-photo.webp" alt="센 불 위의 웍 손잡이를 잡은 손" width="1536" height="1024">
+          <span class="grab-flash" id="p1Flash"></span>
+        </div>
+        <div class="scroll-hint" id="p1Hint">SCROLL<i></i></div>
+      </div>
+    </section>
+  </main>
 
-  <script src="js/main.js?v=20261218-5"></script>
+  <script src="js/main.js?v=20261218-6"></script>
+  <script src="js/home.js?v=20261218-6"></script>
 </body>
 </html>

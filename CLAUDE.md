@@ -20,8 +20,20 @@
 - 새 페이지는 기존 페이지의 `<head>`, `#site-header`, `#site-footer`, `js/main.js` 구조를 그대로 따른다.
 
 ## HOME 페이지 구성
-- 현재 HOME은 **빈 도화지** 상태다 (왼쪽 메뉴만 있고 본문·푸터 없음). 사용자가 HOME을 처음부터 한 단계씩 다시 만드는 중이다. 요청받은 것만 추가한다.
-- 이전 HOME(웍 일러스트가 사진으로 바뀌는 스크롤 연출)은 커밋 `fa773e1`에 있다. 필요하면 거기서 `index.html`, `js/home.js`, `assets/wok-photo.jpg`, `tools/wok-photo-placeholder.svg`와 CSS 블록을 가져온다.
+사용자가 HOME을 빈 도화지에서 한 페이지씩 다시 만드는 중이다. 요청받은 것만 추가한다. 페이지는 "PAGE 1, PAGE 2…"로 부른다.
+
+### PAGE 1 (`#homeP1`, 연출 `js/home.js`, 스타일 `.home-p1`)
+스크롤하는 동안 화면이 고정되고 장면이 진행된다 (참고: Ivy Chen 사이트처럼 일러스트가 사진으로 바뀜).
+1. 스케치 웍과 불꽃만 보인다
+2. 스케치 손이 오른쪽 화면 밖에서 다가와 손잡이를 잡는다
+3. 잡는 순간 잡은 지점(82.5%, 36.5%)에서 원형으로 사진이 퍼진다
+- 원본: `docs/source-images/page1-sketch.webp`(사용자 제공 스케치), `page1-photo.webp`(사용자 제공 사진). 둘 다 1536x1024.
+- 스케치는 `tools/split_sketch.py`로 `assets/home/page1-wok.webp`(손 지우고 손잡이 다시 그림)와 `page1-hand.webp`(손만, 팔 연장, x=1060부터)로 나눴다. 스케치를 바꾸면 이 스크립트의 손잡이 좌표·손 다각형을 다시 맞춘다.
+- 사진은 `assets/home/page1-photo.webp`(웹용 압축본).
+- 모든 `section`에 기본 패딩 120px이 있으므로 화면 고정 섹션은 `padding: 0`을 줘야 한다.
+
+## 작업 습관
+- 점검용 스크린샷은 저장소 밖(임시 폴더)에 저장한다. 저장소 최상위 이미지 파일은 `.gitignore`로 막아 두었다.
 
 ## 메뉴 (고정)
 HOME / 양념킥 | About / 메 뉴 | Menu / 소 스 | Sauce / 요리 클래스 | Class / 문의하기 | Contact
