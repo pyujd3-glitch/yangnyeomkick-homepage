@@ -150,6 +150,8 @@ section { padding: 120px 0; }
 /* 스케치 자리 = .stage-size (보이지 않는 기준 상자). 장면 SVG는 pin 전체를 덮는다. */
 .home-p1 .stage-size { width: min(90%, calc((100svh - 100px) * 1.5)); aspect-ratio: 3 / 2; visibility: hidden; }
 .home-p1 .stage { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.p1-line { fill: none; stroke: #7a262c; stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round; }
+.p1-line * { vector-effect: non-scaling-stroke; }   /* 화면 크기와 상관없이 같은 굵기 */
 .p1-sk { stroke: #7a262c; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; fill: none; }
 .p1-label { font-family: var(--display); font-size: 26px; fill: #7a262c; stroke: none; }
 .p1-stream-line { fill: none; stroke: #7a262c; stroke-width: 15; stroke-linecap: round; }

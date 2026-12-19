@@ -157,7 +157,7 @@
 
   // 이미지가 다 준비된 뒤, 화면에 보일 때 재생
   render(0);
-  const srcs = ["page1-sketch", "page1-wok", "page1-toss", "page1-tangsuyuk"].map(n => `assets/home/${n}.webp`);
+  const srcs = ["page1-wok", "page1-toss", "page1-tangsuyuk"].map(n => `assets/home/${n}.webp`);
   Promise.all(srcs.map(src => new Promise(res => {
     const img = new Image(); img.onload = img.onerror = res; img.src = src;
   }))).then(() => {

@@ -24,7 +24,7 @@
 
 ### PAGE 1 (`#homeP1`, 연출 `js/home.js` + `js/fire.js`, 스타일 `.home-p1`)
 스크롤이 아니라 **영상처럼 자동 재생**된다 (화면에 보이면 시작, 끝나면 "다시 보기" 버튼). 약 9초.
-1. 스케치: 웍·손·손잡이·양파·당근·목이버섯·불꽃. 웍 사진에서 `tools/make_sketch.py`(OpenCV)로 만든 **가는 윤곽선**. 사용자가 예전 손그림(커밋 `5611df0`의 스케치)처럼 깔끔한 선을 원해서 웍 몸통 안쪽 무늬는 지웠다. 스케치를 바꾸면 index.html의 `page1-sketch.webp?v=` 숫자를 올린다.
+1. 스케치: 웍·손·손잡이·양파·당근·목이버섯·불꽃을 **깔끔한 벡터 선**(index.html의 `<g id="p1Sketch">`)으로 그린다. 바깥 윤곽은 웍 사진에서 매끈한 곡선으로 따고, 안쪽 선은 사진 좌표에 맞춰 손으로 그린 곡선이다. `tools/make_sketch.py`가 이 `<g>`를 출력한다. 사진을 자동으로 선으로 바꾸는 방식은 잔선이 많아 사용자가 싫어했다(예전 손그림처럼 매끈한 선을 원함). 선 굵기는 `.p1-line`(non-scaling-stroke 1.5px).
 2. 스케치 선으로 그린 양념킥 소스병이 내려와 소스를 붓는다 (색은 소스만). 닿는 점 (470, 450)
 3. 닿은 점에서 원이 퍼지며 **스케치 자리만** 사진으로 바뀐다. 배경(크림 종이)은 그대로. 사진이 화면 전체로 커지지 않는다 (사용자 요청).
 4. 웍질: 웍 사진이 재료가 튀어오른 사진의 자세로 움직이며 바뀌었다가 돌아온다 (`RIM_T/RIM_W/TOSS_S/TOSS_A`로 두 사진의 웍 위치를 맞춤)
@@ -32,7 +32,7 @@
 6. 불이 가장 셀 때 사진이 사라지고 탕수육이 나타나며, 접시 가운데에 "맛있음"(h1 `#p1Title`, 흰색 Pretendard ExtraBold + 진한 그림자, 사용자가 흰 글씨를 선호)이 한 글자씩 뜬다.
 - 장면은 SVG 하나, 좌표 1536x1024. `layout()`이 보이지 않는 기준 상자 `.stage-size`에 맞춰 viewBox를 계산한다. 휴대폰(≤600px)은 상자를 112%로 키우고 오른쪽으로 7% 옮겨 웍과 불꽃이 다 보이게 한다(손 끝은 잘림). 탕수육은 `dishDX`로 항상 화면 가운데.
 - 시간표는 `js/home.js` 위쪽 주석과 `T`, `FIRE_T`에서 조절한다.
-- 원본(사용자 제공, 배경 투명): `docs/source-images/page1-wok-photo.webp`, `page1-toss-photo.webp`, `page1-tangsuyuk.webp`. 웹용: `assets/home/page1-sketch.webp`, `page1-wok.webp`, `page1-toss.webp`, `page1-tangsuyuk.webp`.
+- 원본(사용자 제공, 배경 투명): `docs/source-images/page1-wok-photo.webp`, `page1-toss-photo.webp`, `page1-tangsuyuk.webp`. 웹용: `assets/home/page1-wok.webp`, `page1-toss.webp`, `page1-tangsuyuk.webp`.
 - 예전 버전: 화면 전체로 퍼지는 사진 연출은 커밋 `5611df0`, 스크롤 연출은 `5eb1c52`.
 - 모든 `section`에 기본 패딩 120px이 있으므로 화면을 꽉 채우는 섹션은 `padding: 0`을 줘야 한다.
 - 불길만 따로 보는 실험 페이지: `lab/fire.html` (메뉴에 연결 안 됨, 화면 전체 모드).
