@@ -160,12 +160,14 @@ section { padding: 120px 0; }
 .p1-fire { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 #p1Real { transform-box: view-box; }
 
-/* 탕수육이 나온 뒤 접시 아래에 떠오르는 문장 (top은 js가 장면 위치에 맞춰 정함) */
+/* 탕수육이 나온 뒤 접시 가운데에 떠오르는 흰 문장 (top은 js가 장면 위치에 맞춰 정함) */
 .p1-title {
   position: absolute; left: 0; right: 0; top: var(--title-y, 82%); transform: translateY(-50%);
   margin: 0; padding: 0 6vw; text-align: center; pointer-events: none;
-  font-family: var(--modern); font-weight: 800; color: var(--red); letter-spacing: -.045em; line-height: 1.1;
+  font-family: var(--modern); font-weight: 800; color: #fff; letter-spacing: -.045em; line-height: 1.1;
   font-size: clamp(56px, 8vw, 132px);
+  /* 흰 글씨가 탕수육 위에서도 또렷하게: 진한 그림자를 여러 겹 */
+  text-shadow: 0 2px 4px rgba(40, 14, 8, .55), 0 6px 22px rgba(40, 14, 8, .55), 0 0 60px rgba(40, 14, 8, .45);
 }
 .p1-title span { display: inline-block; opacity: 0; transform: translateY(.35em); filter: blur(6px);
   transition: opacity .7s ease, transform .9s cubic-bezier(.2,.8,.2,1), filter .7s ease; }
