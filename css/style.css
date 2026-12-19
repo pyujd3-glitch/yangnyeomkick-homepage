@@ -141,62 +141,74 @@ section { padding: 120px 0; }
 .marquee span::after { content: "✺"; margin-left: 56px; color: var(--mustard); }
 @keyframes flow { to { transform: translateX(-50%); } }
 
-/* ---------- HOME PAGE 1 : 소스를 부으면 번지듯 사진으로 (자동 재생) ---------- */
-.home-p1 { position: relative; padding: 0; }
+/* ---------- HOME PAGE 1 : Ivy Chen식 스크롤 (스케치 → 음식 사진 → 접시가 올라와 맞물림) ---------- */
+.home-p1 { position: relative; padding: 0; height: 320vh; }
 .home-p1 .pin {
-  position: relative; height: 100vh; height: 100svh; overflow: hidden;
-  display: grid; place-items: center;
+  position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
 }
-/* 스케치 자리 = .stage-size (보이지 않는 기준 상자). 장면 SVG는 pin 전체를 덮는다. */
-.home-p1 .stage-size { width: min(90%, calc((100svh - 100px) * 1.5)); aspect-ratio: 3 / 2; visibility: hidden; }
-.home-p1 .stage { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.p1-line { fill: none; stroke: #7a262c; stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round; }
+.p1-stage {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  height: min(74%, calc(84vw * 1175 / 1339)); aspect-ratio: 1339 / 1175; z-index: 2;
+}
+.p1-stage > * { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.p1-plate { z-index: 1; will-change: transform; }
+.p1-food { z-index: 2; }
+.p1-sketch { z-index: 3; }
+.p1-line { fill: none; stroke: #7a262c; stroke-width: 1.4px; stroke-linecap: round; stroke-linejoin: round; }
 .p1-line * { vector-effect: non-scaling-stroke; }   /* 화면 크기와 상관없이 같은 굵기 */
-.p1-sk { stroke: #7a262c; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; fill: none; }
-.p1-label { font-family: var(--display); font-size: 26px; fill: #7a262c; stroke: none; }
-.p1-stream-line { fill: none; stroke: #7a262c; stroke-width: 15; stroke-linecap: round; }
-.p1-stream { fill: none; stroke: var(--red); stroke-width: 11; stroke-linecap: round; }
-.p1-ripple { fill: none; stroke: var(--red); stroke-width: 2; }
-.p1-edge { fill: none; stroke: var(--red); stroke-width: 3; vector-effect: non-scaling-stroke; }
+.p1-line .pc { fill: var(--paper); }
+.p1-line .tx { fill: none; opacity: .5; }
+.p1-bottle-label { font-family: var(--modern); font-weight: 800; font-size: 26px; fill: #7a262c; stroke: none; }
 
-.p1-fire { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-#p1Real { transform-box: view-box; }
-
-/* 탕수육이 나온 뒤 접시 가운데에 떠오르는 흰 문장 (top은 js가 장면 위치에 맞춰 정함) */
-.p1-title {
-  position: absolute; left: 0; right: 0; top: var(--title-y, 82%); transform: translateY(-50%);
-  margin: 0; padding: 0 6vw; text-align: center; pointer-events: none;
-  font-family: var(--modern); font-weight: 800; color: #fff; letter-spacing: -.045em; line-height: 1.1;
-  font-size: clamp(56px, 8vw, 132px);
-  /* 흰 글씨가 탕수육 위에서도 또렷하게: 진한 그림자를 여러 겹 */
-  text-shadow: 0 2px 4px rgba(40, 14, 8, .55), 0 6px 22px rgba(40, 14, 8, .55), 0 0 60px rgba(40, 14, 8, .45);
+/* 카드 (콜라주) */
+.p1-card {
+  position: absolute; margin: 0; background: #fbf7ef; padding: 14px 14px 10px;
+  box-shadow: 0 1px 0 rgba(0,0,0,.04); will-change: transform;
 }
-.p1-title span { display: inline-block; opacity: 0; transform: translateY(.35em); filter: blur(6px);
-  transition: opacity .7s ease, transform .9s cubic-bezier(.2,.8,.2,1), filter .7s ease; }
-.p1-title.show span { opacity: 1; transform: none; filter: blur(0); }
-.p1-title.instant span { transition: none; }
+.p1-card svg { display: block; width: 100%; height: auto; }
+.p1-card figcaption { font-family: var(--modern); font-weight: 800; font-size: 12px; letter-spacing: .02em; color: #7a262c; margin-top: 6px; }
+.p1-card-a { z-index: 1; width: clamp(120px, 14vw, 210px); left: calc(50% - min(37vh, 42vw) - clamp(60px, 8vw, 150px)); top: 48%; }
+.p1-card-b { z-index: 3; width: clamp(150px, 17vw, 260px); left: calc(50% + min(26vh, 30vw)); top: 52%; }
 
-.p1-replay {
-  position: absolute; right: 28px; bottom: 24px;
-  font-family: var(--serif); font-size: 13px; color: #fff;
-  background: rgba(20, 12, 8, .45); border: 1px solid rgba(255, 255, 255, .7); border-radius: 999px;
-  padding: 7px 16px; cursor: pointer; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
-  opacity: 0; pointer-events: none; transition: opacity .6s, background .2s;
+/* 세로 글씨 */
+.p1-vlabel {
+  position: absolute; z-index: 4; margin: 0; writing-mode: vertical-rl;
+  left: calc(50% - min(37vh, 42vw) - 10px); top: 30%;
+  font-family: var(--modern); font-weight: 800; font-size: clamp(16px, 1.6vw, 22px); color: #7a262c; letter-spacing: .02em;
+  will-change: transform;
 }
-.p1-replay { display: inline-flex; align-items: center; gap: 6px; }
-.p1-replay svg { width: 14px; height: 14px; }
-.p1-replay.show { opacity: 1; pointer-events: auto; }
-.p1-replay:hover { background: var(--red); border-color: var(--red); }
+.p1-vlabel b { display: block; margin-bottom: 10px; text-combine-upright: all; }
+.p1-vlabel span { display: block; margin-top: 10px; font-size: .62em; letter-spacing: .08em; }
+.p1-mark {
+  position: absolute; z-index: 4; margin: 0; writing-mode: vertical-rl;
+  left: calc(50% - min(37vh, 42vw) - clamp(40px, 6vw, 110px)); top: 16%;
+  font-family: var(--modern); font-weight: 800; font-size: clamp(18px, 1.8vw, 26px); color: var(--red); letter-spacing: .2em;
+  will-change: transform;
+}
+.p1-scroll {
+  position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); margin: 0; z-index: 5;
+  font-family: var(--modern); font-weight: 800; font-size: 11px; letter-spacing: .3em; color: #7a262c;
+}
+.p1-scroll::after { content: ""; display: block; width: 1px; height: 28px; background: currentColor; margin: 8px auto 0; animation: p1hint 1.6s ease-in-out infinite; transform-origin: top; }
+@keyframes p1hint { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
 
 @media (max-width: 980px) {
-  .home-p1 .pin { height: calc(100vh - 84px); height: calc(100svh - 84px); }
-  .home-p1 .stage-size { width: min(94%, calc((100svh - 160px) * 1.5)); }
-  .p1-replay { right: 16px; bottom: 16px; }
-  .p1-title { font-size: clamp(48px, 14vw, 96px); }
+  /* 태블릿·휴대폰: 카드는 접시 아래 양옆, 세로 글씨는 위 양옆 (js 배치 안 함) */
+  .home-p1 .pin { top: 84px; height: calc(100vh - 84px); height: calc(100svh - 84px); }
+  .p1-stage { height: auto; width: 80vw; top: 44%; }
+  .p1-card-a { width: 150px; left: 6vw; top: 70%; }
+  .p1-card-b { width: 190px; left: auto; right: 6vw; top: 76%; }
+  .p1-vlabel { left: 6vw; top: 6%; }
+  .p1-mark { left: auto; right: 6vw; top: 6%; }
 }
 @media (max-width: 600px) {
-  /* 휴대폰: 장면을 조금 키우고 오른쪽으로 옮겨 웍과 불꽃이 다 보이게 (손 끝은 잘림) */
-  .home-p1 .stage-size { width: 112%; transform: translateX(7%); }
+  .home-p1 { height: 280vh; }
+  .p1-stage { height: auto; width: 94vw; top: 46%; }
+  .p1-card-a { width: 108px; left: 5vw; top: 64%; padding: 10px 10px 8px; }
+  .p1-card-b { width: 138px; left: auto; right: 5vw; top: 70%; padding: 10px 10px 8px; }
+  .p1-card figcaption { font-size: 10px; }
+  .p1-vlabel { left: 6vw; top: 8%; font-size: 15px; }
+  .p1-mark { left: auto; right: 6vw; top: 8%; font-size: 17px; }
 }
 
 /* ---------- 카드 그리드 ---------- */
