@@ -9,32 +9,37 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;700;900&display=swap" rel="stylesheet">
   <link rel="preload" href="assets/fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=20261218-14">
+  <link rel="stylesheet" href="css/style.css?v=20261219-1">
 </head>
 <body data-page="home">
   <header id="site-header"></header>
 
   <main>
-    <!-- HOME PAGE 1 : 스케치(웍·불꽃·손) → 소스를 부음 → 소스가 닿은 곳부터 번지듯 사진으로. 자동 재생 (js/home.js) -->
+    <!-- HOME PAGE 1 : 스케치(웍·손·재료) → 소스를 부음 → 스케치만 사진으로 → 웍질(재료가 튀어오름)
+         → 불길이 도구만 태우며 사진이 사라짐 → 탕수육 + "맛있음". 자동 재생 (js/home.js, js/fire.js) -->
     <section class="home-p1" id="homeP1">
       <div class="pin" id="p1Pin">
-        <!-- 스케치가 놓일 자리(크기 기준). 보이지 않음 -->
+        <!-- 장면 자리(크기 기준). 보이지 않음 -->
         <div class="stage-size" id="p1Size" aria-hidden="true"></div>
-        <!-- 장면 SVG는 화면 전체를 덮고, viewBox는 js가 스케치 자리에 맞춰 계산한다 -->
-        <svg class="stage" id="p1Stage" viewBox="0 0 1536 1024" preserveAspectRatio="none" role="img" aria-label="웍에 양념킥 소스를 붓자 소스가 닿은 곳부터 스케치가 사진으로 번지는 장면">
+        <!-- 장면 SVG는 화면 전체를 덮고, viewBox는 js가 장면 자리에 맞춰 계산한다 (장면 좌표 1536x1024) -->
+        <svg class="stage" id="p1Stage" viewBox="0 0 1536 1024" preserveAspectRatio="none" role="img" aria-label="웍 스케치에 양념킥 소스를 붓자 사진으로 바뀌고, 웍질 뒤 불길 속에서 탕수육이 나타나는 장면">
           <defs>
-            <!-- 사진이 드러나는 원 (가장자리 또렷) -->
-            <mask id="p1Mask" class="p1-full" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024">
-              <circle id="p1Spread" cx="588" cy="560" r="0" fill="#fff"/>
+            <!-- 사진이 드러나는 원 -->
+            <mask id="p1Mask" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="5536" height="5024">
+              <circle id="p1Spread" cx="470" cy="450" r="0" fill="#fff"/>
+            </mask>
+            <!-- 레드 선이 물건 위에만 보이도록 -->
+            <mask id="p1ObjMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024" style="mask-type:alpha">
+              <image href="assets/home/page1-wok.webp" width="1536" height="1024"/>
             </mask>
           </defs>
 
-          <!-- ① 스케치 (손 포함) -->
-          <image href="assets/home/page1-sketch.webp" width="1536" height="1024"/>
+          <!-- ① 스케치 (웍 사진에서 만든 선, tools/make_sketch.py) -->
+          <image id="p1Sketch" href="assets/home/page1-sketch.webp" width="1536" height="1024"/>
 
-          <!-- ② 소스병 (스케치 선) : 입구가 (650,250), 몸통은 오른쪽 위 -->
+          <!-- ② 소스병 (스케치 선) : 입구가 (560,170), 몸통은 오른쪽 위 -->
           <g id="p1Bottle" class="p1-sk" opacity="0">
-            <g transform="translate(650 250) rotate(-140)">
+            <g transform="translate(560 170) scale(.78) rotate(-140)">
               <path d="M-13 0 H13 V38 C13 46 52 56 54 84 V250 Q54 272 32 272 H-32 Q-54 272 -54 250 V84 C-52 56 -13 46 -13 38 Z" fill="#f5efe3"/>
               <path d="M-16 -2 H16" stroke-width="3"/>
               <rect x="-44" y="126" width="88" height="96" rx="4" fill="#f5efe3"/>
@@ -45,31 +50,38 @@
           </g>
 
           <!-- ③ 떨어지는 소스 -->
-          <path id="p1StreamLine" class="p1-stream-line" d="M650 254 C646 330 610 430 590 562"/>
-          <path id="p1Stream" class="p1-stream" d="M650 254 C646 330 610 430 590 562"/>
-          <!-- 소스가 닿을 때 퍼지는 물결 고리 -->
+          <path id="p1StreamLine" class="p1-stream-line" d="M560 173 C556 250 500 360 470 450"/>
+          <path id="p1Stream" class="p1-stream" d="M560 173 C556 250 500 360 470 450"/>
           <g id="p1Ripple" class="p1-ripple" opacity="0">
-            <ellipse id="p1Rip1" cx="590" cy="562" rx="0" ry="0"/>
-            <ellipse id="p1Rip2" cx="590" cy="562" rx="0" ry="0"/>
+            <ellipse id="p1Rip1" cx="470" cy="450" rx="0" ry="0"/>
+            <ellipse id="p1Rip2" cx="470" cy="450" rx="0" ry="0"/>
           </g>
 
-          <!-- ④ 사진 : 소스가 닿은 점에서 번지듯 나타남 -->
-          <!-- 사진과 소스 빛깔은 화면 전체 크기 (js가 위치·크기 계산) -->
-          <g mask="url(#p1Mask)">
-            <g id="p1Zoom"><!-- 사진이 살짝 확대·흐림 상태에서 제자리로 -->
-              <image id="p1Photo" href="assets/home/page1-photo.webp" width="1536" height="1024" preserveAspectRatio="none"/>
+          <!-- ④ 사진 : 스케치 자리에만 (배경 없는 사진) -->
+          <g id="p1Real">
+            <g mask="url(#p1Mask)">
+              <g id="p1Zoom"><image id="p1Wok" href="assets/home/page1-wok.webp" width="1536" height="1024"/></g>
             </g>
+            <!-- ⑤ 웍질: 재료가 튀어오른 사진 -->
+            <image id="p1Toss" href="assets/home/page1-toss.webp" width="1536" height="1024" opacity="0"/>
           </g>
-          <!-- 원 가장자리를 따라 퍼지는 얇은 레드 선 -->
-          <circle id="p1Edge" class="p1-edge" cx="588" cy="560" r="0" opacity="0"/>
+          <circle id="p1Edge" class="p1-edge" cx="470" cy="450" r="0" opacity="0" mask="url(#p1ObjMask)"/>
+
+          <!-- ⑦ 탕수육 -->
+          <g id="p1Dish" opacity="0">
+            <image href="assets/home/page1-tangsuyuk.webp" x="363" y="30" width="810" height="711"/>
+          </g>
         </svg>
+        <!-- ⑥ 불길 (도구 모양을 따라서만) -->
+        <canvas class="p1-fire" id="p1Fire" aria-hidden="true" data-points="100,100,140,100,140,140,1420,140,1460,140,1500,140,140,180,1380,180,1420,180,1460,180,1500,180,60,220,100,220,1260,220,1300,220,1340,220,1380,220,1420,220,1460,220,1500,220,20,260,60,260,100,260,1220,260,1260,260,1300,260,1340,260,1380,260,1420,260,1460,260,1500,260,60,300,100,300,140,300,180,300,1180,300,1220,300,1260,300,1300,300,1340,300,1380,300,1420,300,20,340,60,340,100,340,140,340,180,340,220,340,260,340,300,340,340,340,380,340,420,340,460,340,500,340,540,340,580,340,620,340,660,340,700,340,740,340,780,340,1140,340,1180,340,1220,340,1260,340,1300,340,1340,340,1380,340,1420,340,20,380,60,380,100,380,140,380,180,380,220,380,260,380,300,380,340,380,380,380,420,380,460,380,500,380,540,380,580,380,620,380,660,380,700,380,740,380,780,380,820,380,860,380,900,380,980,380,1020,380,1060,380,1100,380,1140,380,1180,380,1220,380,1260,380,1300,380,1340,380,1380,380,1420,380,20,420,60,420,100,420,140,420,180,420,220,420,260,420,300,420,340,420,380,420,420,420,460,420,500,420,540,420,580,420,620,420,660,420,700,420,740,420,780,420,820,420,860,420,900,420,940,420,980,420,1020,420,1060,420,1100,420,1140,420,1180,420,1220,420,1260,420,1300,420,1340,420,1380,420,60,460,100,460,140,460,180,460,220,460,260,460,300,460,340,460,380,460,420,460,460,460,500,460,540,460,580,460,620,460,660,460,700,460,740,460,780,460,820,460,860,460,900,460,940,460,980,460,60,500,100,500,140,500,180,500,220,500,260,500,300,500,340,500,380,500,420,500,460,500,500,500,540,500,580,500,620,500,660,500,700,500,740,500,780,500,820,500,860,500,900,500,60,540,100,540,140,540,180,540,220,540,260,540,300,540,340,540,380,540,420,540,460,540,500,540,540,540,580,540,620,540,660,540,700,540,740,540,780,540,820,540,860,540,60,580,100,580,140,580,180,580,220,580,260,580,300,580,340,580,380,580,420,580,460,580,500,580,540,580,580,580,620,580,660,580,700,580,740,580,780,580,820,580,860,580,60,620,100,620,140,620,180,620,220,620,260,620,300,620,340,620,380,620,420,620,460,620,500,620,540,620,580,620,620,620,660,620,700,620,740,620,780,620,820,620,860,620,140,660,180,660,220,660,260,660,300,660,340,660,380,660,420,660,460,660,500,660,540,660,580,660,620,660,660,660,700,660,740,660,780,660,820,660,140,700,180,700,220,700,260,700,300,700,340,700,380,700,420,700,460,700,500,700,540,700,580,700,620,700,660,700,700,700,740,700,780,700,220,740,260,740,300,740,340,740,380,740,420,740,460,740,500,740,540,740,580,740,620,740,660,740,700,740,740,740,180,780,220,780,260,780,300,780,340,780,380,780,420,780,460,780,500,780,540,780,580,780,620,780,220,820,260,820,300,820,340,820,380,820,420,820,460,820,500,820,540,820,580,820,300,860,340,860,380,860,420,860,460,860,500,860"></canvas>
         <h1 class="p1-title" id="p1Title" aria-label="맛있음">맛있음</h1>
         <button class="p1-replay" id="p1Replay" type="button" aria-label="다시 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>다시 보기</button>
       </div>
     </section>
   </main>
 
-  <script src="js/main.js?v=20261218-14"></script>
-  <script src="js/home.js?v=20261218-14"></script>
+  <script src="js/main.js?v=20261219-1"></script>
+  <script src="js/fire.js?v=20261219-1"></script>
+  <script src="js/home.js?v=20261219-1"></script>
 </body>
 </html>

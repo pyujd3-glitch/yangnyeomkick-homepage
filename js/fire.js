@@ -3,9 +3,11 @@
    ① 점화 → ② 화면 전체가 불에 휩싸임(이때 onPeak 호출: 뒤 사진 교체) → ③ 불이 걷히며 불티가 날림
    사용:
      FireBurst.play(canvas, { x, y, onPeak, onEnd })   // x, y = 불이 시작되는 화면 좌표(캔버스 기준 px)
+     부분 모드: points = [[x, y], ...] (캔버스 px) 를 주면 화면 전체가 아니라 그 점들(물건 모양)에서만 불이 붙는다.
+       불은 시작점 가까운 곳부터 번지고, 화면을 덮는 열기 없이 물건만 태운다. T도 { ignite, engulf, clear } 로 바꿀 수 있다.
    시간표(ms)는 아래 T에서 조절한다. */
 (function () {
-  const T = { ignite: 450, engulf: 1350, clear: 2600 };   // 각 단계가 끝나는 시점
+  const T0 = { ignite: 450, engulf: 1350, clear: 2600 };  // 각 단계가 끝나는 시점 (기본값)
 
   // 불꽃 입자 그림 (미리 한 번 그려 두고 재사용)
   function sprite(stops, size = 128) {
@@ -52,6 +54,8 @@
   const ease = (k) => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
 
   function play(canvas, opt = {}) {
+    const T = Object.assign({}, window.FireBurst.T, opt.T);
+    const pts = opt.points && opt.points.length ? opt.points : null;
     const ctx = canvas.getContext("2d");
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     const W = canvas.clientWidth, H = canvas.clientHeight;
@@ -60,12 +64,36 @@
 
     const ox = opt.x ?? W / 2, oy = opt.y ?? H * .65;
     const small = W < 700;
-    const MAX = small ? 420 : 900;
-    const S = Math.max(W, H);                    // 화면 크기에 비례한 불꽃 크기
+    const MAX = pts ? (small ? 360 : 650) : (small ? 420 : 900);
+    let S = Math.max(W, H);                      // 화면 크기에 비례한 불꽃 크기
+    let box = null;
+    if (pts) {                                    // 부분 모드: 물건 크기에 비례
+      const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+      box = { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
+      S = Math.max(box.x1 - box.x0, box.y1 - box.y0) * .75;
+      pts.forEach(p => { p.d = Math.hypot(p[0] - (opt.x ?? p[0]), p[1] - (opt.y ?? p[1])); });
+    }
     const flames = [], embers = [];
     let peaked = false, start = null, raf = 0;
 
+    function spawnLocal(t) {
+      // 시작점 가까운 점부터 차례로 불이 옮겨붙음
+      const spread = seg(t, 0, T.engulf - 200);
+      const reach = 40 + spread * S * 2.2;
+      let p;
+      for (let k = 0; k < 6; k++) { p = pts[(Math.random() * pts.length) | 0]; if (p.d <= reach) break; }
+      if (p.d > reach) return;
+      flames.push({
+        x: p[0] + rand(-1, 1) * S * .03, y: p[1] + rand(-1, 1) * S * .03,
+        vx: rand(-.3, .3) * S * .0003,
+        vy: -rand(.35, .75) * S * (.0006 + spread * .0004),      // 물건 위에 머물 만큼만 올라감
+        size: rand(.07, .13) * S * (.6 + spread * .6),
+        life: 0, max: rand(450, 800), seed: Math.random() * 6.28,
+        aw: rand(.8, 1.5), ah: rand(1.3, 2.6),
+      });
+    }
     function spawnFlame(t) {
+      if (pts) return spawnLocal(t);
       // 점화 때는 웍 바닥 한 점에서, 휩싸일 때는 화면 아래 전체에서 솟구침
       const spread = seg(t, 0, T.ignite + 400);
       const x = ox + rand(-1, 1) * (S * .08 + spread * W * .7);
@@ -81,7 +109,7 @@
     }
     function spawnEmber() {
       embers.push({
-        x: rand(0, W), y: H * rand(.5, 1.05),
+        x: box ? rand(box.x0, box.x1) : rand(0, W), y: box ? rand(box.y0, box.y1 + 40) : H * rand(.5, 1.05),
         vx: rand(-.05, .05), vy: -rand(.12, .35),
         r: rand(2, 5), life: 0, max: rand(1000, 1900), seed: Math.random() * 6.28,
       });
@@ -104,7 +132,7 @@
                   : 1;
       // 걷힐 때: 아래부터 위로 불이 빠져나가며 새 사진이 드러남
       const lift = ease(seg(t, T.engulf, T.clear - 150));      // 0 → 1
-      if (cover > 0 && lift < 1) {
+      if (!pts && cover > 0 && lift < 1) {
         const g = ctx.createLinearGradient(0, H, 0, 0);
         const edge = clamp(lift * 1.35, 0, 1);                  // 빠져나간 높이(아래에서부터)
         const a = (o, c) => g.addColorStop(clamp(o, 0, 1), c);
@@ -120,7 +148,7 @@
 
       ctx.globalCompositeOperation = "lighter";
       const heat = t < T.engulf ? seg(t, 0, T.engulf) : 1 - lift;
-      if (heat > 0) {
+      if (!pts && heat > 0) {
         const by = t < T.ignite ? oy : H;
         const hg = ctx.createRadialGradient(ox, by, 0, ox, by, S * (.15 + heat * .7));
         hg.addColorStop(0, `rgba(255,200,90,${.55 * heat})`);
@@ -169,5 +197,5 @@
     return { stop() { cancelAnimationFrame(raf); ctx.clearRect(0, 0, W, H); } };
   }
 
-  window.FireBurst = { play, T };
+  window.FireBurst = { play, T: T0 };
 })();
