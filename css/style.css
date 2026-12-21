@@ -166,6 +166,7 @@ section { padding: 120px 0; }
   box-shadow: 0 1px 0 rgba(0,0,0,.04); will-change: transform;
 }
 .p1-card svg { display: block; width: 100%; height: auto; }
+.p1-lantern-txt { font-family: var(--modern); font-weight: 800; font-size: 17px; fill: #7a262c; stroke: none; text-anchor: middle; }
 .p1-card figcaption { font-family: var(--modern); font-weight: 800; font-size: 12px; letter-spacing: .02em; color: #7a262c; margin-top: 6px; }
 .p1-card-a { z-index: 1; width: clamp(120px, 14vw, 210px); left: calc(50% - min(37vh, 42vw) - clamp(60px, 8vw, 150px)); top: 48%; }
 .p1-card-b { z-index: 3; width: clamp(150px, 17vw, 260px); left: calc(50% + min(26vh, 30vw)); top: 52%; }
