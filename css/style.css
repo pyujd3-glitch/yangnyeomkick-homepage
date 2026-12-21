@@ -8,7 +8,7 @@
   src: url("../assets/fonts/Pretendard-ExtraBold.subset.woff2") format("woff2");
 }
 :root {
-  --paper: #f5efe3;       /* 크림 종이 배경 */
+  --paper: #fcfbfa;       /* 바탕색 (사용자 지정) */
   --paper-deep: #ebe2d0;  /* 섹션 구분용 진한 크림 */
   --ink: #2a211c;         /* 본문 먹색 */
   --ink-soft: #5c5048;
@@ -32,14 +32,6 @@ body {
   line-height: 1.8;
   word-break: keep-all;
   -webkit-font-smoothing: antialiased;
-}
-/* 종이 질감 */
-body::before {
-  content: "";
-  position: fixed; inset: 0;
-  pointer-events: none; z-index: 999;
-  opacity: .07;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
@@ -162,7 +154,7 @@ section { padding: 120px 0; }
 
 /* 카드 (콜라주) */
 .p1-card {
-  position: absolute; margin: 0; background: #fbf7ef; padding: 14px 14px 10px;
+  position: absolute; margin: 0; background: #f4f1ec; padding: 14px 14px 10px;
   box-shadow: 0 1px 0 rgba(0,0,0,.04); will-change: transform;
 }
 .p1-card svg { display: block; width: 100%; height: auto; }
