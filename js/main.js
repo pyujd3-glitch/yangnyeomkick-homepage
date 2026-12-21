@@ -12,10 +12,10 @@ const NAV = [
 const EMBLEM = `
 <svg viewBox="0 0 100 100" aria-hidden="true">
   <circle cx="50" cy="50" r="48" fill="#a3332a"/>
-  <circle cx="50" cy="50" r="42" fill="none" stroke="#f5efe3" stroke-width="1.5"/>
-  <path d="M50 22c-9 11-15 19-15 28a15 15 0 0 0 30 0c0-9-6-17-15-28z" fill="#f5efe3"/>
+  <circle cx="50" cy="50" r="42" fill="none" stroke="#fcfbfa" stroke-width="1.5"/>
+  <path d="M50 22c-9 11-15 19-15 28a15 15 0 0 0 30 0c0-9-6-17-15-28z" fill="#fcfbfa"/>
   <path d="M50 38c-4 5-7 9-7 13a7 7 0 0 0 14 0c0-4-3-8-7-13z" fill="#d9a441"/>
-  <text x="50" y="84" text-anchor="middle" font-size="9" font-weight="700" fill="#f5efe3" letter-spacing="1.5">KICK</text>
+  <text x="50" y="84" text-anchor="middle" font-size="9" font-weight="700" fill="#fcfbfa" letter-spacing="1.5">KICK</text>
 </svg>`;
 
 function renderHeader() {

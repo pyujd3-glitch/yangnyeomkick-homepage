@@ -9,7 +9,7 @@
 }
 :root {
   --paper: #fcfbfa;       /* 바탕색 (사용자 지정) */
-  --paper-deep: #ebe2d0;  /* 섹션 구분용 진한 크림 */
+  --paper-deep: #fcfbfa;  /* 섹션 구분용 (사용자 요청으로 바탕색과 같게) */
   --ink: #2a211c;         /* 본문 먹색 */
   --ink-soft: #5c5048;
   --red: #a3332a;         /* 양념 레드 (브랜드 메인) */
