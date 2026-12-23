@@ -419,6 +419,13 @@ section { padding: 120px 0; }
 .mn-line .f { fill: var(--paper); transition: fill .45s ease; }
 .mn-line .tx { opacity: .55; }
 .mn-item:hover .mn-line .f, .mn-item:focus-within .mn-line .f { fill: var(--c); }
+.mn-line text.mn-t { fill: #7a262c; stroke: none; font-family: var(--modern); font-weight: 800; font-size: 26px; text-anchor: middle; }
+.mn-line text.mn-t-m { font-size: 17px; }
+.mn-line text.mn-t-s { font-size: 9px; letter-spacing: .18em; }
+.mn-line text.mn-t-b { font-size: 20px; letter-spacing: .1em; }
+.mn-ghost .mn-line > * { stroke-dasharray: 6 6; opacity: .55; }
+.mn-ghost .mn-line text.mn-t { opacity: .7; }
+.mn-soon .mn-name, .mn-soon .mn-sub { color: #9a918a; }
 .mn-name { margin-top: 22px; font-family: var(--modern); font-weight: 800; font-size: 16px; letter-spacing: -.01em; color: var(--ink); }
 .mn-sub { margin-top: 6px; font-size: 13px; color: var(--ink); }
 .mn-desc { margin: 22px auto 0; max-width: 300px; font-size: 13px; line-height: 1.7; color: #8a8079; opacity: 0; transform: translateY(6px); transition: opacity .35s, transform .35s; }
