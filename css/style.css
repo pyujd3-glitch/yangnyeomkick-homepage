@@ -404,6 +404,39 @@ section { padding: 120px 0; }
   .ab-name { margin-top: 18px; font-size: 20px; }
   .ab-thumb { height: 64%; }
 }
+/* ===== MENU: 상품 목록 스타일 (프릳츠 상점 참고) ===== */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.mn-page { padding: 40px clamp(24px, 4vw, 64px) 120px; }
+.mn-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 72px); row-gap: 70px; }
+.mn-item { text-align: center; outline: none; cursor: default; }
+.mn-thumb { position: relative; aspect-ratio: 1 / 1; display: grid; place-items: center; }
+.mn-thumb > * { grid-area: 1 / 1; width: 88%; height: 88%; object-fit: contain; }
+.mn-b { opacity: 0; transition: opacity .45s ease; }
+.mn-a { transition: opacity .45s ease; }
+.mn-item:hover .mn-b, .mn-item:focus-within .mn-b { opacity: 1; }
+.mn-item:hover .mn-a, .mn-item:focus-within .mn-a { opacity: 0; }
+.mn-line > * { fill: none; stroke: #7a262c; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.mn-line .f { fill: var(--paper); transition: fill .45s ease; }
+.mn-line .tx { opacity: .55; }
+.mn-item:hover .mn-line .f, .mn-item:focus-within .mn-line .f { fill: var(--c); }
+.mn-name { margin-top: 22px; font-family: var(--modern); font-weight: 800; font-size: 16px; letter-spacing: -.01em; color: var(--ink); }
+.mn-sub { margin-top: 6px; font-size: 13px; color: var(--ink); }
+.mn-desc { margin: 22px auto 0; max-width: 300px; font-size: 13px; line-height: 1.7; color: #8a8079; opacity: 0; transform: translateY(6px); transition: opacity .35s, transform .35s; }
+.mn-en { display: block; font-size: 11px; letter-spacing: .2em; color: var(--red); margin-bottom: 6px; }
+.mn-item:hover .mn-desc, .mn-item:focus-within .mn-desc { opacity: 1; transform: none; }
+@media (max-width: 980px) {
+  .mn-page { padding: 32px 28px 90px; }
+  .mn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 56px; }
+}
+@media (max-width: 600px) {
+  .mn-page { padding: 24px 18px 72px; }
+  .mn-grid { column-gap: 14px; row-gap: 40px; }
+  .mn-name { margin-top: 12px; font-size: 14px; }
+  .mn-sub { font-size: 12px; }
+  .mn-desc { opacity: 1; transform: none; margin-top: 10px; font-size: 12px; }
+}
+@media (hover: none) { .mn-desc { opacity: 1; transform: none; } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
